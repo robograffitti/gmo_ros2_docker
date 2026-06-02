@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>gmo_ros2_config</name>
+  <version>0.1.0</version>
+  <description>Workspace configuration package for the GMO ROS 2 workspace.</description>
+  <maintainer email="unitree@example.invalid">unitree</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <exec_depend>rmw_cyclonedds_cpp</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

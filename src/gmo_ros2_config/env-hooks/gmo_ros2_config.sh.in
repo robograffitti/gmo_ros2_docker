@@ -1,0 +1,18 @@
+_gmo_ros2_config_prefix="${COLCON_CURRENT_PREFIX:-${AMENT_CURRENT_PREFIX:-}}"
+if [ -z "$_gmo_ros2_config_prefix" ]; then
+  _gmo_ros2_config_prefix="@CMAKE_INSTALL_PREFIX@"
+fi
+
+export GMO_ROS2_CONFIG_DIR="${_gmo_ros2_config_prefix}/share/@PROJECT_NAME@/config"
+export GMO_ROS2_DDS_CONFIG_DIR="${GMO_ROS2_CONFIG_DIR}/dds"
+export GMO_ROS2_GLIM_CONFIG_DIR="${GMO_ROS2_CONFIG_DIR}/glim"
+
+if [ -z "${RMW_IMPLEMENTATION:-}" ]; then
+  export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
+fi
+
+if [ -z "${CYCLONEDDS_URI:-}" ]; then
+  export CYCLONEDDS_URI="file://${GMO_ROS2_DDS_CONFIG_DIR}/cyclonedds.xml"
+fi
+
+unset _gmo_ros2_config_prefix
